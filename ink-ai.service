@@ -1,0 +1,16 @@
+[Unit]
+Description=INK AI Telegram Bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=YOUR_LINUX_USERNAME
+WorkingDirectory=/opt/INK-AI-Telegram-VPS
+EnvironmentFile=/opt/INK-AI-Telegram-VPS/.env
+ExecStart=/opt/INK-AI-Telegram-VPS/.venv/bin/python /opt/INK-AI-Telegram-VPS/bot.py
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
